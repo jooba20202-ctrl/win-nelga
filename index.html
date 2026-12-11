@@ -7,10 +7,7 @@
 <title>وين نلقى؟</title>
 
 <style>
-
-*{
-  box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
   margin:0;
@@ -42,9 +39,7 @@ header p{
   padding:15px;
 }
 
-.box,
-.result,
-.form-box{
+.box,.result,.form-box{
   background:white;
   padding:18px;
   border-radius:15px;
@@ -99,10 +94,6 @@ button{
   cursor:pointer;
 }
 
-.cat:hover{
-  background:#f9fafb;
-}
-
 .price{
   font-size:20px;
   font-weight:bold;
@@ -135,24 +126,23 @@ button{
   margin-bottom:15px;
 }
 
+.loading{
+  text-align:center;
+  padding:20px;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-
 <h1>وين نلقى؟ 🔎</h1>
-
 <p>دور على السلعة اللي تبيها</p>
-
 </header>
-
 
 <div class="container">
 
-
-<!-- الصفحة الرئيسية -->
+<!-- الرئيسية -->
 
 <div id="homePage">
 
@@ -176,54 +166,34 @@ onclick="showAddShop()"
 
 </div>
 
-
 <div class="categories">
 
-<div
-class="cat"
-onclick="findProduct('بطارية')"
->
-🔋
-<br>
-بطاريات
+<div class="cat" onclick="findProduct('بطارية')">
+🔋<br>بطاريات
 </div>
 
-<div
-class="cat"
-onclick="findProduct('كفرات')"
->
-🚗
-<br>
-كفرات
+<div class="cat" onclick="findProduct('كفرات')">
+🚗<br>كفرات
 </div>
 
-<div
-class="cat"
-onclick="findProduct('زيت')"
->
-🛢️
-<br>
-زيوت
+<div class="cat" onclick="findProduct('زيت')">
+🛢️<br>زيوت
 </div>
 
-<div
-class="cat"
-onclick="findProduct('قطع')"
->
-🔧
-<br>
-قطع غيار
+<div class="cat" onclick="findProduct('قطع')">
+🔧<br>قطع غيار
+</div>
+
+</div>
+
+<div id="results">
+<div class="loading">جاري تحميل المنتجات...</div>
 </div>
 
 </div>
 
 
-<div id="results"></div>
-
-</div>
-
-
-<!-- صفحة إضافة محل -->
+<!-- إضافة محل -->
 
 <div id="addShopPage" class="hidden">
 
@@ -279,286 +249,39 @@ onclick="addProduct()"
 
 </div>
 
-
 </div>
 
+
+<!-- Supabase -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 
+/* بيانات Supabase */
 
-/* المنتجات الحالية */
+const SUPABASE_URL =
+"https://swazriwtnctzibittklj.supabase.co";
 
-let products = [
+const SUPABASE_KEY =
+"sb_publishable_eEny2WK5zLKkxe7uA7hY8w_8-6FrqzW";
 
-{
-name:"بطارية سيارة",
-shop:"ورشة الأمان",
-city:"أجدابيا",
-price:"250 د.ل",
-phone:"0910000000"
-},
+const supabaseClient =
+supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
 
-{
-name:"كفرات سيارات",
-shop:"محل الإطارات",
-city:"أجدابيا",
-price:"1150 د.ل",
-phone:"0920000000"
-},
 
-{
-name:"زيت محرك",
-shop:"محل المدينة",
-city:"أجدابيا",
-price:"80 د.ل",
-phone:"0930000000"
-},
+/* المنتجات */
 
-{
-name:"قطع غيار سيارات",
-shop:"قطع غيار أجدابيا",
-city:"أجدابيا",
-price:"حسب القطعة",
-phone:"0940000000"
-}
+let products = [];
 
-];
 
+/* تحميل المنتجات من قاعدة البيانات */
 
-/* البحث */
+async function loadProducts(){
 
-function searchProduct(){
-
-let word =
-document
-.getElementById("search")
-.value
-.toLowerCase()
-.trim();
-
-let box =
-document.getElementById("results");
-
-
-if(!word){
-
-box.innerHTML =
-'<div class="message">اكتب الشي اللي تبي تلقاه 🔎</div>';
-
-return;
-
-}
-
-
-let found =
-products.filter(function(product){
-
-return product.name
-.toLowerCase()
-.includes(word);
-
-});
-
-
-if(found.length === 0){
-
-box.innerHTML =
-'<div class="message">ما لقيناش نتيجة حالياً 😔</div>';
-
-return;
-
-}
-
-
-box.innerHTML =
-found.map(function(product){
-
-return `
-
-<div class="result">
-
-<h3>
-${product.name}
-</h3>
-
-<p>
-🏪 ${product.shop}
-</p>
-
-<p>
-📍 ${product.city}
-</p>
-
-<p class="price">
-💰 ${product.price}
-</p>
-
-<a
-class="phone"
-href="tel:${product.phone}"
->
-📞 اتصل بالمحل
-</a>
-
-</div>
-
-`;
-
-}).join("");
-
-}
-
-
-/* اختيار التصنيف */
-
-function findProduct(word){
-
-document
-.getElementById("search")
-.value = word;
-
-searchProduct();
-
-}
-
-
-/* فتح صفحة إضافة المحل */
-
-function showAddShop(){
-
-document
-.getElementById("homePage")
-.classList
-.add("hidden");
-
-document
-.getElementById("addShopPage")
-.classList
-.remove("hidden");
-
-}
-
-
-/* الرجوع للرئيسية */
-
-function showHome(){
-
-document
-.getElementById("addShopPage")
-.classList
-.add("hidden");
-
-document
-.getElementById("homePage")
-.classList
-.remove("hidden");
-
-}
-
-
-/* إضافة منتج */
-
-function addProduct(){
-
-let shop =
-document
-.getElementById("shopName")
-.value
-.trim();
-
-let city =
-document
-.getElementById("city")
-.value
-.trim();
-
-let phone =
-document
-.getElementById("phone")
-.value
-.trim();
-
-let product =
-document
-.getElementById("productName")
-.value
-.trim();
-
-let price =
-document
-.getElementById("productPrice")
-.value
-.trim();
-
-
-if(
-!shop ||
-!city ||
-!phone ||
-!product ||
-!price
-){
-
-document
-.getElementById("addMessage")
-.innerHTML =
-'<div class="message">⚠️ لازم تعبي كل الخانات</div>';
-
-return;
-
-}
-
-
-/* إضافة المنتج للقائمة */
-
-products.push({
-
-name:product,
-
-shop:shop,
-
-city:city,
-
-price:price + " د.ل",
-
-phone:phone
-
-});
-
-
-document
-.getElementById("addMessage")
-.innerHTML =
-'<div class="message">✅ تمت إضافة السلعة بنجاح</div>';
-
-
-/* تنظيف الخانات */
-
-document
-.getElementById("shopName")
-.value="";
-
-document
-.getElementById("city")
-.value="";
-
-document
-.getElementById("phone")
-.value="";
-
-document
-.getElementById("productName")
-.value="";
-
-document
-.getElementById("productPrice")
-.value="";
-
-
-}
-
-
-</script>
-
-</body>
-</html>
+const { data, error } =
+await supabaseClient
+.from("products
