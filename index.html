@@ -1,71 +1,175 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>وين نلقى؟</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وين نلقى؟</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f4f6;
+  color:#222;
+}
+header{
+  background:#111827;
+  color:white;
+  text-align:center;
+  padding:25px 15px;
+}
+header h1{margin:0 0 8px;}
+.container{
+  max-width:650px;
+  margin:25px auto;
+  padding:15px;
+}
+.box,.result{
+  background:white;
+  padding:18px;
+  border-radius:15px;
+  margin-bottom:15px;
+  box-shadow:0 3px 12px #ddd;
+}
+input{
+  width:100%;
+  padding:15px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  font-size:16px;
+  box-sizing:border-box;
+  margin-bottom:10px;
+}
+button{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:10px;
+  background:#2563eb;
+  color:white;
+  font-size:17px;
+}
+.categories{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:20px;
+}
+.cat{
+  background:white;
+  padding:18px 5px;
+  text-align:center;
+  border-radius:12px;
+  box-shadow:0 2px 8px #ddd;
+}
+.price{
+  font-size:20px;
+  font-weight:bold;
+}
+.phone{
+  display:inline-block;
+  background:#16a34a;
+  color:white;
+  padding:10px 15px;
+  border-radius:8px;
+  text-decoration:none;
+}
+</style>
+</head>
 
-    body {
-      margin: 0;
-      background: #f5f7fa;
-      color: #222;
-    }
+<body>
 
-    header {
-      background: #111827;
-      color: white;
-      padding: 25px 18px;
-      text-align: center;
-    }
+<header>
+<h1>وين نلقى؟ 🔎</h1>
+<p>دور على السلعة اللي تبيها</p>
+</header>
 
-    header h1 {
-      margin: 0 0 8px;
-      font-size: 32px;
-    }
+<div class="container">
 
-    header p {
-      margin: 0;
-      color: #d1d5db;
-    }
+<div class="box">
+<input id="search" placeholder="مثلاً: بطارية أو كفرات أو زيت">
+<button onclick="search()">بحث 🔍</button>
+</div>
 
-    .container {
-      max-width: 700px;
-      margin: 25px auto;
-      padding: 0 16px;
-    }
+<div class="categories">
+<div class="cat" onclick="find('بطارية')">🔋<br>بطاريات</div>
+<div class="cat" onclick="find('كفرات')">🚗<br>كفرات</div>
+<div class="cat" onclick="find('زيت')">🛢️<br>زيوت</div>
+<div class="cat" onclick="find('قطع')">🔧<br>قطع غيار</div>
+</div>
 
-    .search-box {
-      background: white;
-      padding: 20px;
-      border-radius: 18px;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-    }
+<div id="results"></div>
 
-    input {
-      width: 100%;
-      padding: 16px;
-      border: 1px solid #ddd;
-      border-radius: 12px;
-      font-size: 17px;
-      margin-bottom: 12px;
-      outline: none;
-    }
+</div>
 
-    button {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 12px;
-      background: #2563eb;
-      color: white;
-      font-size: 18px;
-      cursor: pointer;
-    }
+<script>
 
-    .categories {
+const products=[
+{
+name:"بطارية سيارة",
+shop:"ورشة الأمان",
+city:"أجدابيا",
+price:"250 د.ل",
+phone:"0910000000"
+},
+{
+name:"كفرات سيارات",
+shop:"محل الإطارات",
+city:"أجدابيا",
+price:"1150 د.ل",
+phone:"0920000000"
+},
+{
+name:"زيت محرك",
+shop:"محل المدينة",
+city:"أجدابيا",
+price:"80 د.ل",
+phone:"0930000000"
+},
+{
+name:"قطع غيار سيارات",
+shop:"قطع غيار أجدابيا",
+city:"أجدابيا",
+price:"حسب القطعة",
+phone:"0940000000"
+}
+];
+
+function find(word){
+document.getElementById("search").value=word;
+search();
+}
+
+function search(){
+
+let word=document.getElementById("search").value.toLowerCase().trim();
+let box=document.getElementById("results");
+
+if(!word){
+box.innerHTML="<div class='result'>اكتب الشي اللي تبي تلقاه 🔎</div>";
+return;
+}
+
+let found=products.filter(x=>x.name.toLowerCase().includes(word));
+
+if(found.length===0){
+box.innerHTML="<div class='result'>ما لقيناش نتيجة حالياً 😔</div>";
+return;
+}
+
+box.innerHTML=found.map(x=>`
+<div class="result">
+<h3>${x.name}</h3>
+<p>🏪 ${x.shop}</p>
+<p>📍 ${x.city}</p>
+<p class="price">💰 ${x.price}</p>
+<a class="phone" href="tel:${x.phone}">📞 اتصل بالمحل</a>
+</div>
+`).join("");
+
+}
+
+</script>
+
+</body>
+</html>
