@@ -125,11 +125,6 @@ button{
   border-radius:12px;
   margin-bottom:15px;
 }
-
-.loading{
-  text-align:center;
-  padding:20px;
-}
 </style>
 </head>
 
@@ -142,8 +137,6 @@ button{
 
 <div class="container">
 
-<!-- الرئيسية -->
-
 <div id="homePage">
 
 <div class="box">
@@ -153,9 +146,7 @@ id="search"
 placeholder="مثلاً: بطارية أو كفرات أو زيت"
 >
 
-<button onclick="searchProduct()">
-بحث 🔍
-</button>
+<button onclick="searchProduct()">بحث 🔍</button>
 
 <button
 class="add-button"
@@ -187,13 +178,11 @@ onclick="showAddShop()"
 </div>
 
 <div id="results">
-<div class="loading">جاري تحميل المنتجات...</div>
+<div class="message">جاري تحميل المنتجات...</div>
 </div>
 
 </div>
 
-
-<!-- إضافة محل -->
 
 <div id="addShopPage" class="hidden">
 
@@ -206,35 +195,17 @@ onclick="showHome()"
 ⬅️ رجوع
 </button>
 
-<h2 class="form-title">
-🏪 إضافة محل
-</h2>
+<h2 class="form-title">🏪 إضافة محل</h2>
 
-<input
-id="shopName"
-placeholder="اسم المحل"
->
+<input id="shopName" placeholder="اسم المحل">
 
-<input
-id="city"
-placeholder="المدينة"
->
+<input id="city" placeholder="المدينة">
 
-<input
-id="phone"
-placeholder="رقم الهاتف"
-type="tel"
->
+<input id="phone" placeholder="رقم الهاتف" type="tel">
 
-<input
-id="productName"
-placeholder="اسم السلعة"
->
+<input id="productName" placeholder="اسم السلعة">
 
-<input
-id="productPrice"
-placeholder="السعر"
->
+<input id="productPrice" placeholder="السعر">
 
 <button
 class="add-button"
@@ -252,13 +223,9 @@ onclick="addProduct()"
 </div>
 
 
-<!-- Supabase -->
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-
-/* بيانات Supabase */
 
 const SUPABASE_URL =
 "https://swazriwtnctzibittklj.supabase.co";
@@ -266,22 +233,131 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 "sb_publishable_eEny2WK5zLKkxe7uA7hY8w_8-6FrqzW";
 
-const supabaseClient =
-supabase.createClient(
+const db =
+window.supabase.createClient(
 SUPABASE_URL,
 SUPABASE_KEY
 );
 
-
-/* المنتجات */
-
 let products = [];
 
 
-/* تحميل المنتجات من قاعدة البيانات */
+/* تحميل المنتجات */
 
 async function loadProducts(){
 
-const { data, error } =
-await supabaseClient
-.from("products
+try{
+
+const result =
+await db
+.from("products")
+.select("*")
+.order("created_at",{ascending:false});
+
+if(result.error){
+
+console.log(result.error);
+
+document.getElementById("results").innerHTML =
+`
+<div class="message">
+❌ خطأ في الاتصال بقاعدة البيانات
+<br><br>
+${result.error.message}
+</div>
+`;
+
+return;
+}
+
+products = result.data || [];
+
+document.getElementById("results").innerHTML =
+`
+<div class="message">
+✅ تم الاتصال بقاعدة البيانات
+<br>
+عدد المنتجات: ${products.length}
+</div>
+`;
+
+}catch(error){
+
+console.log(error);
+
+document.getElementById("results").innerHTML =
+`
+<div class="message">
+❌ صار خطأ في الاتصال
+<br><br>
+${error.message}
+</div>
+`;
+
+}
+
+}
+
+
+/* البحث */
+
+function searchProduct(){
+
+let word =
+document.getElementById("search")
+.value
+.toLowerCase()
+.trim();
+
+let box =
+document.getElementById("results");
+
+if(!word){
+
+box.innerHTML =
+'<div class="message">اكتب الشي اللي تبي تلقاه 🔎</div>';
+
+return;
+}
+
+let found =
+products.filter(function(product){
+
+return product.name
+.toLowerCase()
+.includes(word);
+
+});
+
+if(found.length===0){
+
+box.innerHTML =
+'<div class="message">ما لقيناش نتيجة حالياً 😔</div>';
+
+return;
+}
+
+box.innerHTML =
+found.map(function(product){
+
+return `
+<div class="result">
+
+<h3>${product.name}</h3>
+
+<p>🏪 ${product.shop}</p>
+
+<p>📍 ${product.city}</p>
+
+<p class="price">
+💰 ${product.price} د.ل
+</p>
+
+<a
+class="phone"
+href="tel:${product.phone}"
+>
+📞 اتصل بالمحل
+</a>
+
+</div
