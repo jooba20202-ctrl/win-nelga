@@ -20,7 +20,7 @@
     header {
       background: #111827;
       color: white;
-      padding: 22px 18px;
+      padding: 25px 18px;
       text-align: center;
     }
 
@@ -35,9 +35,9 @@
     }
 
     .container {
-      max-width: 650px;
-      margin: 35px auto;
-      padding: 0 18px;
+      max-width: 700px;
+      margin: 25px auto;
+      padding: 0 16px;
     }
 
     .search-box {
@@ -47,19 +47,14 @@
       box-shadow: 0 5px 20px rgba(0,0,0,0.08);
     }
 
-    .search-box h2 {
-      margin-top: 0;
-      text-align: center;
-    }
-
     input {
       width: 100%;
       padding: 16px;
       border: 1px solid #ddd;
       border-radius: 12px;
       font-size: 17px;
-      outline: none;
       margin-bottom: 12px;
+      outline: none;
     }
 
     button {
@@ -73,83 +68,4 @@
       cursor: pointer;
     }
 
-    button:active {
-      transform: scale(0.98);
-    }
-
     .categories {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .category {
-      background: white;
-      padding: 18px 10px;
-      border-radius: 14px;
-      text-align: center;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-      cursor: pointer;
-    }
-
-    .category span {
-      display: block;
-      font-size: 28px;
-      margin-bottom: 8px;
-    }
-
-    footer {
-      text-align: center;
-      color: #777;
-      margin: 35px 0;
-    }
-  </style>
-</head>
-
-<body>
-
-  <header>
-    <h1>وين نلقى؟ 🔎</h1>
-    <p>دور على السلعة أو القطعة اللي تبيها</p>
-  </header>
-
-  <div class="container">
-
-    <div class="search-box">
-      <h2>شن تبي تلقى؟</h2>
-
-      <input
-        type="text"
-        id="search"
-        placeholder="مثلاً: بطارية، كفرات، قطع غيار..."
-      >
-
-      <button onclick="searchItem()">بحث 🔍</button>
-    </div>
-
-    <div class="categories">
-
-      <div class="category" onclick="chooseCategory('قطع سيارات')">
-        <span>🚗</span>
-        قطع سيارات
-      </div>
-
-      <div class="category" onclick="chooseCategory('إلكترونيات')">
-        <span>📱</span>
-        إلكترونيات
-      </div>
-
-      <div class="category" onclick="chooseCategory('ملابس')">
-        <span>👕</span>
-        ملابس
-      </div>
-
-      <div class="category" onclick="chooseCategory('أدوات منزلية')">
-        <span>🏠</span>
-        أدوات منزلية
-      </div>
-
-    </div>
-
-    <footer
