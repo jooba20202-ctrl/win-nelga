@@ -360,4 +360,136 @@ href="tel:${product.phone}"
 📞 اتصل بالمحل
 </a>
 
-</div
+</div>
+`;
+
+}).join("");
+
+}
+
+
+/* التصنيف */
+
+function findProduct(word){
+
+document.getElementById("search").value=word;
+
+searchProduct();
+
+}
+
+
+/* إضافة محل */
+
+function showAddShop(){
+
+document
+.getElementById("homePage")
+.classList
+.add("hidden");
+
+document
+.getElementById("addShopPage")
+.classList
+.remove("hidden");
+
+}
+
+
+/* رجوع */
+
+function showHome(){
+
+document
+.getElementById("addShopPage")
+.classList
+.add("hidden");
+
+document
+.getElementById("homePage")
+.classList
+.remove("hidden");
+
+}
+
+
+/* إضافة منتج */
+
+async function addProduct(){
+
+let shop =
+document.getElementById("shopName").value.trim();
+
+let city =
+document.getElementById("city").value.trim();
+
+let phone =
+document.getElementById("phone").value.trim();
+
+let product =
+document.getElementById("productName").value.trim();
+
+let price =
+document.getElementById("productPrice").value.trim();
+
+
+if(!shop || !city || !phone || !product || !price){
+
+document.getElementById("addMessage").innerHTML =
+'<div class="message">⚠️ لازم تعبي كل الخانات</div>';
+
+return;
+}
+
+
+const result =
+await db
+.from("products")
+.insert({
+name:product,
+shop:shop,
+city:city,
+phone:phone,
+price:price
+});
+
+
+if(result.error){
+
+document.getElementById("addMessage").innerHTML =
+`
+<div class="message">
+❌ فشلت الإضافة
+<br><br>
+${result.error.message}
+</div>
+`;
+
+return;
+}
+
+
+document.getElementById("addMessage").innerHTML =
+'<div class="message">✅ تمت إضافة السلعة بنجاح</div>';
+
+
+document.getElementById("shopName").value="";
+document.getElementById("city").value="";
+document.getElementById("phone").value="";
+document.getElementById("productName").value="";
+document.getElementById("productPrice").value="";
+
+
+await loadProducts();
+
+}
+
+
+/* تشغيل */
+
+loadProducts();
+
+</script>
+
+</body>
+</html>
