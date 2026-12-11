@@ -1,141 +1,160 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>وين نلقى؟</title>
 
 <style>
-*{box-sizing:border-box}
+
+*{
+box-sizing:border-box;
+}
 
 body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f3f4f6;
-  color:#222;
+margin:0;
+font-family:Arial,sans-serif;
+background:#f3f4f6;
+color:#222;
 }
 
 header{
-  background:#111827;
-  color:white;
-  text-align:center;
-  padding:25px 15px;
+background:#111827;
+color:white;
+text-align:center;
+padding:25px 15px;
 }
 
 header h1{
-  margin:0 0 8px;
-  font-size:30px;
+margin:0 0 8px;
+font-size:30px;
 }
 
 header p{
-  margin:0;
-  color:#d1d5db;
+margin:0;
+color:#d1d5db;
 }
 
 .container{
-  max-width:650px;
-  margin:25px auto;
-  padding:15px;
+max-width:650px;
+margin:25px auto;
+padding:15px;
 }
 
-.box,.result,.form-box{
-  background:white;
-  padding:18px;
-  border-radius:15px;
-  margin-bottom:15px;
-  box-shadow:0 3px 12px #ddd;
+.box,
+.result,
+.form-box{
+background:white;
+padding:18px;
+border-radius:15px;
+margin-bottom:15px;
+box-shadow:0 3px 12px #ddd;
 }
 
 input{
-  width:100%;
-  padding:15px;
-  border:1px solid #ddd;
-  border-radius:10px;
-  font-size:16px;
-  margin-bottom:10px;
-  outline:none;
+width:100%;
+padding:15px;
+border:1px solid #ddd;
+border-radius:10px;
+font-size:16px;
+margin-bottom:10px;
+outline:none;
 }
 
 button{
-  width:100%;
-  padding:15px;
-  border:0;
-  border-radius:10px;
-  background:#2563eb;
-  color:white;
-  font-size:17px;
-  cursor:pointer;
+width:100%;
+padding:15px;
+border:0;
+border-radius:10px;
+background:#2563eb;
+color:white;
+font-size:17px;
+cursor:pointer;
 }
 
 .add-button{
-  background:#16a34a;
-  margin-top:10px;
+background:#16a34a;
+margin-top:10px;
 }
 
 .back-button{
-  background:#6b7280;
-  margin-bottom:15px;
+background:#6b7280;
+margin-bottom:15px;
 }
 
 .categories{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-bottom:20px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-bottom:20px;
 }
 
 .cat{
-  background:white;
-  padding:18px 5px;
-  text-align:center;
-  border-radius:12px;
-  box-shadow:0 2px 8px #ddd;
-  cursor:pointer;
+background:white;
+padding:18px 5px;
+text-align:center;
+border-radius:12px;
+box-shadow:0 2px 8px #ddd;
+cursor:pointer;
+}
+
+.cat:hover{
+background:#f9fafb;
 }
 
 .price{
-  font-size:20px;
-  font-weight:bold;
+font-size:20px;
+font-weight:bold;
 }
 
 .phone{
-  display:inline-block;
-  background:#16a34a;
-  color:white;
-  padding:10px 15px;
-  border-radius:8px;
-  text-decoration:none;
-  margin-top:8px;
+display:inline-block;
+background:#16a34a;
+color:white;
+padding:10px 15px;
+border-radius:8px;
+text-decoration:none;
+margin-top:8px;
 }
 
 .form-title{
-  text-align:center;
-  margin-top:0;
+text-align:center;
+margin-top:0;
 }
 
 .hidden{
-  display:none;
+display:none;
 }
 
 .message{
-  text-align:center;
-  padding:15px;
-  background:white;
-  border-radius:12px;
-  margin-bottom:15px;
+text-align:center;
+padding:15px;
+background:white;
+border-radius:12px;
+margin-bottom:15px;
 }
+
 </style>
+
 </head>
 
 <body>
 
 <header>
+
 <h1>وين نلقى؟ 🔎</h1>
+
 <p>دور على السلعة اللي تبيها</p>
+
 </header>
 
+
 <div class="container">
+
+
+<!-- الصفحة الرئيسية -->
 
 <div id="homePage">
 
@@ -146,7 +165,9 @@ id="search"
 placeholder="مثلاً: بطارية أو كفرات أو زيت"
 >
 
-<button onclick="searchProduct()">بحث 🔍</button>
+<button onclick="searchProduct()">
+بحث 🔍
+</button>
 
 <button
 class="add-button"
@@ -157,32 +178,60 @@ onclick="showAddShop()"
 
 </div>
 
+
 <div class="categories">
 
-<div class="cat" onclick="findProduct('بطارية')">
-🔋<br>بطاريات
+<div
+class="cat"
+onclick="findProduct('بطارية')"
+>
+🔋
+<br>
+بطاريات
 </div>
 
-<div class="cat" onclick="findProduct('كفرات')">
-🚗<br>كفرات
+<div
+class="cat"
+onclick="findProduct('كفرات')"
+>
+🚗
+<br>
+كفرات
 </div>
 
-<div class="cat" onclick="findProduct('زيت')">
-🛢️<br>زيوت
+<div
+class="cat"
+onclick="findProduct('زيت')"
+>
+🛢️
+<br>
+زيوت
 </div>
 
-<div class="cat" onclick="findProduct('قطع')">
-🔧<br>قطع غيار
+<div
+class="cat"
+onclick="findProduct('قطع')"
+>
+🔧
+<br>
+قطع غيار
 </div>
 
 </div>
+
 
 <div id="results">
-<div class="message">جاري تحميل المنتجات...</div>
+
+<div class="message">
+جاري تحميل المنتجات...
 </div>
 
 </div>
 
+</div>
+
+
+<!-- صفحة إضافة محل -->
 
 <div id="addShopPage" class="hidden">
 
@@ -195,17 +244,36 @@ onclick="showHome()"
 ⬅️ رجوع
 </button>
 
-<h2 class="form-title">🏪 إضافة محل</h2>
+<h2 class="form-title">
+🏪 إضافة محل
+</h2>
 
-<input id="shopName" placeholder="اسم المحل">
+<input
+id="shopName"
+placeholder="اسم المحل"
+>
 
-<input id="city" placeholder="المدينة">
+<input
+id="city"
+placeholder="المدينة"
+>
 
-<input id="phone" placeholder="رقم الهاتف" type="tel">
+<input
+id="phone"
+placeholder="رقم الهاتف"
+type="tel"
+>
 
-<input id="productName" placeholder="اسم السلعة">
+<input
+id="productName"
+placeholder="اسم السلعة"
+>
 
-<input id="productPrice" placeholder="السعر">
+<input
+id="productPrice"
+placeholder="السعر"
+type="number"
+>
 
 <button
 class="add-button"
@@ -220,12 +288,13 @@ onclick="addProduct()"
 
 </div>
 
+
 </div>
 
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
+
+/* بيانات Supabase */
 
 const SUPABASE_URL =
 "https://swazriwtnctzibittklj.supabase.co";
@@ -233,11 +302,8 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 "sb_publishable_eEny2WK5zLKkxe7uA7hY8w_8-6FrqzW";
 
-const db =
-window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
+
+/* المنتجات */
 
 let products = [];
 
@@ -247,249 +313,3 @@ let products = [];
 async function loadProducts(){
 
 try{
-
-const result =
-await db
-.from("products")
-.select("*")
-.order("created_at",{ascending:false});
-
-if(result.error){
-
-console.log(result.error);
-
-document.getElementById("results").innerHTML =
-`
-<div class="message">
-❌ خطأ في الاتصال بقاعدة البيانات
-<br><br>
-${result.error.message}
-</div>
-`;
-
-return;
-}
-
-products = result.data || [];
-
-document.getElementById("results").innerHTML =
-`
-<div class="message">
-✅ تم الاتصال بقاعدة البيانات
-<br>
-عدد المنتجات: ${products.length}
-</div>
-`;
-
-}catch(error){
-
-console.log(error);
-
-document.getElementById("results").innerHTML =
-`
-<div class="message">
-❌ صار خطأ في الاتصال
-<br><br>
-${error.message}
-</div>
-`;
-
-}
-
-}
-
-
-/* البحث */
-
-function searchProduct(){
-
-let word =
-document.getElementById("search")
-.value
-.toLowerCase()
-.trim();
-
-let box =
-document.getElementById("results");
-
-if(!word){
-
-box.innerHTML =
-'<div class="message">اكتب الشي اللي تبي تلقاه 🔎</div>';
-
-return;
-}
-
-let found =
-products.filter(function(product){
-
-return product.name
-.toLowerCase()
-.includes(word);
-
-});
-
-if(found.length===0){
-
-box.innerHTML =
-'<div class="message">ما لقيناش نتيجة حالياً 😔</div>';
-
-return;
-}
-
-box.innerHTML =
-found.map(function(product){
-
-return `
-<div class="result">
-
-<h3>${product.name}</h3>
-
-<p>🏪 ${product.shop}</p>
-
-<p>📍 ${product.city}</p>
-
-<p class="price">
-💰 ${product.price} د.ل
-</p>
-
-<a
-class="phone"
-href="tel:${product.phone}"
->
-📞 اتصل بالمحل
-</a>
-
-</div>
-`;
-
-}).join("");
-
-}
-
-
-/* التصنيف */
-
-function findProduct(word){
-
-document.getElementById("search").value=word;
-
-searchProduct();
-
-}
-
-
-/* إضافة محل */
-
-function showAddShop(){
-
-document
-.getElementById("homePage")
-.classList
-.add("hidden");
-
-document
-.getElementById("addShopPage")
-.classList
-.remove("hidden");
-
-}
-
-
-/* رجوع */
-
-function showHome(){
-
-document
-.getElementById("addShopPage")
-.classList
-.add("hidden");
-
-document
-.getElementById("homePage")
-.classList
-.remove("hidden");
-
-}
-
-
-/* إضافة منتج */
-
-async function addProduct(){
-
-let shop =
-document.getElementById("shopName").value.trim();
-
-let city =
-document.getElementById("city").value.trim();
-
-let phone =
-document.getElementById("phone").value.trim();
-
-let product =
-document.getElementById("productName").value.trim();
-
-let price =
-document.getElementById("productPrice").value.trim();
-
-
-if(!shop || !city || !phone || !product || !price){
-
-document.getElementById("addMessage").innerHTML =
-'<div class="message">⚠️ لازم تعبي كل الخانات</div>';
-
-return;
-}
-
-
-const result =
-await db
-.from("products")
-.insert({
-name:product,
-shop:shop,
-city:city,
-phone:phone,
-price:price
-});
-
-
-if(result.error){
-
-document.getElementById("addMessage").innerHTML =
-`
-<div class="message">
-❌ فشلت الإضافة
-<br><br>
-${result.error.message}
-</div>
-`;
-
-return;
-}
-
-
-document.getElementById("addMessage").innerHTML =
-'<div class="message">✅ تمت إضافة السلعة بنجاح</div>';
-
-
-document.getElementById("shopName").value="";
-document.getElementById("city").value="";
-document.getElementById("phone").value="";
-document.getElementById("productName").value="";
-document.getElementById("productPrice").value="";
-
-
-await loadProducts();
-
-}
-
-
-/* تشغيل */
-
-loadProducts();
-
-</script>
-
-</body>
-</html>
